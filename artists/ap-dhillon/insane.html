@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sample Song — AP Dhillon</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem auto; max-width: 720px; line-height: 1.6; }
+      .row { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin: 12px 0; }
+      .muted { color: #6b7280; }
+      label { margin-right: 12px; }
+      .gurmukhi { font-family: "Noto Sans Gurmukhi", system-ui, sans-serif; font-size: 1.15rem; }
+    </style>
+    <!-- Optional: Gurmukhi font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <p><a href="../">← Back to AP Dhillon</a></p>
+    <h1>Sample Song</h1>
+    <p class="muted">by AP Dhillon</p>
+
+    <!-- Toggles -->
+    <div class="row">
+      <strong>View: </strong>
+      <label><input type="checkbox" id="g" checked> Gurmukhi</label>
+      <label><input type="checkbox" id="r" checked> Romanization</label>
+      <label><input type="checkbox" id="t" checked> Translation</label>
+    </div>
+
+    <!-- Lines -->
+    <div class="row line">
+      <p class="g text gurmukhi">ਇਹ ਇੱਕ ਨਮੂਨਾ ਲਾਈਨ ਹੈ</p>
+      <p class="r text">ih ikk namoona line hai</p>
+      <p class="t text">This is a sample line.</p>
+    </div>
+    <div class="row line">
+      <p class="g text gurmukhi">ਦੂਜੀ ਲਾਈਨ ਇਥੇ ਹੈ</p>
+      <p class="r text">doojee line ithe hai</p>
+      <p class="t text">Second line goes here.</p>
+    </div>
+
+    <script>
+      // Enforce: at least one checkbox stays on
+      const boxes = { g: document.getElementById('g'), r: document.getElementById('r'), t: document.getElementById('t') };
+      const update = () => {
+        document.querySelectorAll('.line').forEach(row => {
+          row.querySelectorAll('.g').forEach(el => el.style.display = boxes.g.checked ? '' : 'none');
+          row.querySelectorAll('.r').forEach(el => el.style.display = boxes.r.checked ? '' : 'none');
+          row.querySelectorAll('.t').forEach(el => el.style.display = boxes.t.checked ? '' : 'none');
+        });
+      };
+      const onToggle = (key) => {
+        const copy = { g: boxes.g.checked, r: boxes.r.checked, t: boxes.t.checked };
+        if (!copy.g && !copy.r && !copy.t) { boxes[key].checked = true; return; } // prevent all-off
+        update();
+      };
+      boxes.g.addEventListener('change', () => onToggle('g'));
+      boxes.r.addEventListener('change', () => onToggle('r'));
+      boxes.t.addEventListener('change', () => onToggle('t'));
+      update();
+    </script>
+  </body>
+</html>
+
